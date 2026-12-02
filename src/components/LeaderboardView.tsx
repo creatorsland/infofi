@@ -1,11 +1,41 @@
 import React, { useMemo, useState } from 'react';
-import { Search, BadgeCheck, TrendingUp, TrendingDown, Award } from 'lucide-react';
+import { Search, BadgeCheck, TrendingUp, TrendingDown, Award, ExternalLink } from 'lucide-react';
 import { LEADERBOARD_DATA } from '../data/mockData';
 import { LeaderboardEntry, UserSession } from '../types';
 
 interface LeaderboardViewProps {
   session: UserSession;
 }
+
+export const CreatorAvatar: React.FC<{
+  avatarUrl: string;
+  initials: string;
+  avatarBg: string;
+  displayName: string;
+  size?: string;
+}> = ({ avatarUrl, initials, avatarBg, displayName, size = 'h-9 w-9' }) => {
+  const [imgError, setImgError] = useState(false);
+
+  if (imgError || !avatarUrl) {
+    return (
+      <div
+        className={`flex ${size} shrink-0 items-center justify-center rounded-full bg-gradient-to-br ${avatarBg} text-xs font-bold text-white`}
+      >
+        {initials}
+      </div>
+    );
+  }
+
+  return (
+    <img
+      src={avatarUrl}
+      alt={displayName}
+      onError={() => setImgError(true)}
+      className={`${size} shrink-0 rounded-full border border-white/15 object-cover bg-[#131720]`}
+      loading="lazy"
+    />
+  );
+};
 
 const Sparkline: React.FC<{ data: number[]; positive: boolean }> = ({ data, positive }) => {
   const max = Math.max(...data);
@@ -60,7 +90,7 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({ session }) => 
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-3">
               <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-400 font-mono-num text-sm font-bold text-[#080A0D]">
-                #42
+                #11
               </div>
               <div>
                 <div className="flex items-center gap-2">
@@ -70,8 +100,8 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({ session }) => 
                   </span>
                 </div>
                 <p className="text-xs text-slate-400">
-                  {session.joinedCampaignIds.length} active campaigns • Complete deliverables in
-                  Creator Studio to climb into Top 20
+                  {session.joinedCampaignIds.length} active campaigns • Invite creators via
+                  Referrals to boost your Signal Score
                 </p>
               </div>
             </div>
@@ -85,7 +115,7 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({ session }) => 
               <div>
                 <div className="text-[11px] text-slate-400">Est. Genesis Payout</div>
                 <div className="font-mono-num text-base font-bold text-amber-300">
-                  ${(1240 + session.completedTaskIds.length * 320).toLocaleString()}
+                  ${(1240 + session.joinedCampaignIds.length * 320).toLocaleString()}
                 </div>
               </div>
             </div>
@@ -172,22 +202,29 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({ session }) => 
                     </span>
                   </td>
                   <td className="px-4 py-3.5">
-                    <div className="flex items-center gap-3">
-                      <div
-                        className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br ${row.avatarBg} text-xs font-bold text-white`}
-                      >
-                        {row.initials}
-                      </div>
+                    <a
+                      href={row.xUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group flex items-center gap-3"
+                    >
+                      <CreatorAvatar
+                        avatarUrl={row.avatarUrl}
+                        initials={row.initials}
+                        avatarBg={row.avatarBg}
+                        displayName={row.displayName}
+                      />
                       <div>
-                        <div className="flex items-center gap-1.5 font-semibold text-white">
+                        <div className="flex items-center gap-1.5 font-semibold text-white group-hover:text-amber-300 transition">
                           <span>{row.displayName}</span>
                           {row.verified && <BadgeCheck className="h-3.5 w-3.5 text-sky-400" />}
+                          <ExternalLink className="h-3 w-3 opacity-0 group-hover:opacity-70 transition" />
                         </div>
                         <div className="text-xs text-slate-400">
                           {row.handle} • <span className="text-slate-500">{row.topCampaign}</span>
                         </div>
                       </div>
-                    </div>
+                    </a>
                   </td>
                   <td className="px-4 py-3.5">
                     <span

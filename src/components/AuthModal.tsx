@@ -104,7 +104,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                   ? 'Authorize X (Twitter)'
                   : step === 'google-form'
                   ? 'Continue with Google / Email'
-                  : 'Sign In to StrataFi'}
+                  : 'Sign In to Creator Lands'}
               </h3>
               <p className="text-[11px] text-slate-400">
                 {step === 'twitter-oauth'
@@ -287,7 +287,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 </div>
                 <div>
                   <h4 className="font-display text-base font-bold text-white">
-                    StrataFi wants to access your X account
+                    Creator Lands wants to access your X account
                   </h4>
                   <p className="mt-1 text-xs text-slate-300">
                     Authorize directly with one click — no manual form required.

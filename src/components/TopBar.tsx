@@ -16,8 +16,8 @@ interface TopBarProps {
 
 const TAB_TITLES: Record<NavTab, { title: string; subtitle: string }> = {
   overview: {
-    title: 'Protocol Pulse',
-    subtitle: 'Q1 2027 InfoFi Season • Verified Attention Markets',
+    title: 'Dashboard',
+    subtitle: 'Creator Lands • Q1 2027 InfoFi Campaign Network',
   },
   campaigns: {
     title: 'Campaign Directory',
@@ -27,9 +27,9 @@ const TAB_TITLES: Record<NavTab, { title: string; subtitle: string }> = {
     title: 'Mindshare Leaderboard',
     subtitle: 'Real-time creator ranking weighted by anti-bot Signal Score',
   },
-  dashboard: {
-    title: 'Creator Studio',
-    subtitle: 'Manage your X signal, active deliverables & reward trajectory',
+  referrals: {
+    title: 'Referrals',
+    subtitle: 'Invite creators with your X username referral code & earn +5% Signal Boost',
   },
   wallets: {
     title: 'Payout Wallet Hub',

@@ -1,4 +1,4 @@
-export type NavTab = 'overview' | 'campaigns' | 'leaderboard' | 'dashboard' | 'wallets' | 'profile';
+export type NavTab = 'overview' | 'campaigns' | 'leaderboard' | 'referrals' | 'wallets' | 'profile';
 
 export type CampaignCategory = 'All' | 'DeFi' | 'L1 / L2' | 'AI x Crypto' | 'DePIN' | 'RWA';
 export type CampaignStatus = 'Live' | 'Upcoming Q1 27' | 'Ended';
@@ -39,6 +39,8 @@ export interface LeaderboardEntry {
   rank: number;
   handle: string;
   displayName: string;
+  avatarUrl: string;
+  xUrl: string;
   avatarBg: string;
   initials: string;
   verified: boolean;

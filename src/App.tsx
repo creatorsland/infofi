@@ -4,7 +4,7 @@ import { TopBar } from './components/TopBar';
 import { OverviewView } from './components/OverviewView';
 import { CampaignsView } from './components/CampaignsView';
 import { LeaderboardView } from './components/LeaderboardView';
-import { DashboardView } from './components/DashboardView';
+import { ReferralsView } from './components/ReferralsView';
 import { WalletsView } from './components/WalletsView';
 import { ProfileView } from './components/ProfileView';
 import { AuthModal } from './components/AuthModal';
@@ -115,7 +115,7 @@ export function App() {
   const handleLogout = () => {
     setSession(DEFAULT_SESSION);
     localStorage.removeItem(STORAGE_KEY);
-    showToast('Signed out of StrataFi.');
+    showToast('Signed out of Creator Lands.');
   };
 
   const handleSaveWallets = (evmAddress: string, solAddress: string) => {
@@ -131,19 +131,7 @@ export function App() {
         joinedCampaignIds: [...prev.joinedCampaignIds, campaignId],
       };
     });
-    showToast('Successfully joined campaign! Track deliverables in Creator Studio.');
-  };
-
-  const handleToggleTask = (taskId: string) => {
-    setSession((prev) => {
-      const exists = prev.completedTaskIds.includes(taskId);
-      return {
-        ...prev,
-        completedTaskIds: exists
-          ? prev.completedTaskIds.filter((id) => id !== taskId)
-          : [...prev.completedTaskIds, taskId],
-      };
-    });
+    showToast('Successfully joined campaign! View it in My Profile.');
   };
 
   const handleCreateCampaign = (newCampaign: Campaign) => {
@@ -186,6 +174,7 @@ export function App() {
                 onNavigate={setActiveTab}
                 onOpenAuth={(mode) => setAuthModal({ open: true, mode })}
                 onOpenWallets={() => setWalletModalOpen(true)}
+                onOpenCreateCampaign={() => setCreateCampaignOpen(true)}
                 onSelectCampaign={setSelectedCampaign}
               />
             )}
@@ -198,15 +187,10 @@ export function App() {
               />
             )}
             {activeTab === 'leaderboard' && <LeaderboardView session={session} />}
-            {activeTab === 'dashboard' && (
-              <DashboardView
+            {activeTab === 'referrals' && (
+              <ReferralsView
                 session={session}
-                campaigns={allCampaigns}
                 onOpenAuth={(mode) => setAuthModal({ open: true, mode })}
-                onOpenWallets={() => setWalletModalOpen(true)}
-                onNavigate={setActiveTab}
-                onToggleTask={handleToggleTask}
-                onSelectCampaign={setSelectedCampaign}
               />
             )}
             {activeTab === 'wallets' && (

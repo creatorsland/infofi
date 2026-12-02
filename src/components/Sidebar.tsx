@@ -3,7 +3,7 @@ import {
   Compass,
   Flame,
   Trophy,
-  LayoutDashboard,
+  Share2,
   Wallet,
   Sparkles,
   CheckCircle2,
@@ -45,10 +45,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
     icon: React.ComponentType<{ className?: string }>;
     badge?: string;
   }[] = [
-    { id: 'overview', label: 'Pulse Overview', icon: Compass },
+    { id: 'overview', label: 'Dashboard', icon: Compass },
     { id: 'campaigns', label: 'Campaigns', icon: Flame, badge: String(campaignCount) },
     { id: 'leaderboard', label: 'Leaderboard', icon: Trophy },
-    { id: 'dashboard', label: 'Creator Studio', icon: LayoutDashboard },
+    { id: 'referrals', label: 'Referrals', icon: Share2 },
     { id: 'wallets', label: 'Payout Wallets', icon: Wallet },
     { id: 'profile', label: 'My Profile', icon: UserCheck },
   ];
@@ -69,12 +69,12 @@ export const Sidebar: React.FC<SidebarProps> = ({
           </div>
           <div>
             <div className="flex items-center gap-1.5">
-              <span className="font-display text-lg font-bold tracking-tight text-white">StrataFi</span>
+              <span className="font-display text-base font-bold tracking-tight text-white">Creator Lands</span>
               <span className="rounded bg-amber-500/15 px-1.5 py-0.5 font-mono-num text-[10px] font-semibold text-amber-300 border border-amber-500/25">
                 2027
               </span>
             </div>
-            <p className="text-[11px] text-slate-400">Signal Attention Protocol</p>
+            <p className="text-[11px] text-slate-400">InfoFi Campaign Network</p>
           </div>
         </button>
         <button
