@@ -265,12 +265,20 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
                   <div>
                     <div className="flex items-center justify-between gap-2">
                       <div className="flex items-center gap-2.5">
-                        <div
-                          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl font-display text-xs font-bold text-[#080A0D]"
-                          style={{ backgroundColor: camp.accentColor }}
-                        >
-                          {camp.monogram}
-                        </div>
+                        {camp.logoUrl ? (
+                          <img
+                            src={camp.logoUrl}
+                            alt={camp.name}
+                            className="h-9 w-14 shrink-0 rounded-xl bg-[#FAF6EC] object-contain px-1.5 py-1 border border-white/15"
+                          />
+                        ) : (
+                          <div
+                            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl font-display text-xs font-bold text-[#080A0D]"
+                            style={{ backgroundColor: camp.accentColor }}
+                          >
+                            {camp.monogram}
+                          </div>
+                        )}
                         <div>
                           <h4 className="font-display text-sm font-bold text-white">{camp.name}</h4>
                           <span className="font-mono-num text-[11px] text-slate-400">

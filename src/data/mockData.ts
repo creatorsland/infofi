@@ -2,6 +2,35 @@ import { Campaign, LeaderboardEntry } from '../types';
 
 export const CAMPAIGNS: Campaign[] = [
   {
+    id: 'camp-actionx',
+    slug: 'actionx-bot',
+    name: 'ActionX',
+    ticker: '$ACTX',
+    tagline: 'Intelligent X (Twitter) automation bot for growth, scheduling & engagement',
+    description:
+      'ActionX is an automated X (Twitter) growth & workflow bot built for Web3 creators and teams. Create product walkthroughs, automation use-case threads, and real-time growth benchmarks over this 2-month Genesis campaign.',
+    category: 'AI x Crypto',
+    status: 'Live',
+    rewardPoolUsd: 500,
+    tokenAllocation: '$500 USDC',
+    epochWindow: '2 Months • Jan – Feb 2027',
+    launchDate: 'Jan 01 – Feb 28, 2027',
+    participants: 342,
+    maxParticipants: 1000,
+    mindshareShare: 28.5,
+    minSignalScore: 45,
+    accentColor: '#2DD4BF',
+    monogram: 'AX',
+    logoUrl: '/infofi/actionx-logo.png',
+    tags: ['#ActionX', 'X Automation', '2 Months'],
+    featured: true,
+    deliverables: [
+      { id: 't-ax-1', label: 'Publish a thread showcasing ActionX Twitter automation workflows', points: 400, type: 'thread' },
+      { id: 't-ax-2', label: 'Quote-tweet ActionX launch post with your bot setup review', points: 220, type: 'quote' },
+      { id: 't-ax-3', label: 'Share a short demo or tip using @ActionX', points: 180, type: 'post' },
+    ],
+  },
+  {
     id: 'camp-aetheris',
     slug: 'aetheris-l2',
     name: 'Aetheris Rollup',

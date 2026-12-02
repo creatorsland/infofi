@@ -43,12 +43,20 @@ export const CampaignDetailModal: React.FC<CampaignDetailModalProps> = ({
         {/* Header */}
         <div className="flex items-start justify-between border-b border-white/[0.07] p-6">
           <div className="flex items-center gap-3.5">
-            <div
-              className="flex h-12 w-12 items-center justify-center rounded-xl font-display text-base font-bold text-[#080A0D]"
-              style={{ backgroundColor: campaign.accentColor }}
-            >
-              {campaign.monogram}
-            </div>
+            {campaign.logoUrl ? (
+              <img
+                src={campaign.logoUrl}
+                alt={campaign.name}
+                className="h-12 w-20 shrink-0 rounded-xl bg-[#FAF6EC] object-contain px-2 py-1 border border-white/15"
+              />
+            ) : (
+              <div
+                className="flex h-12 w-12 items-center justify-center rounded-xl font-display text-base font-bold text-[#080A0D]"
+                style={{ backgroundColor: campaign.accentColor }}
+              >
+                {campaign.monogram}
+              </div>
+            )}
             <div>
               <div className="flex items-center gap-2">
                 <h3 className="font-display text-lg font-bold text-white">{campaign.name}</h3>

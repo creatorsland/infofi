@@ -114,12 +114,20 @@ export const CampaignsView: React.FC<CampaignsViewProps> = ({
                 <div>
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-center gap-3">
-                      <div
-                        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl font-display text-sm font-bold text-[#080A0D]"
-                        style={{ backgroundColor: camp.accentColor }}
-                      >
-                        {camp.monogram}
-                      </div>
+                      {camp.logoUrl ? (
+                        <img
+                          src={camp.logoUrl}
+                          alt={camp.name}
+                          className="h-11 w-16 shrink-0 rounded-xl bg-[#FAF6EC] object-contain px-1.5 py-1 border border-white/15"
+                        />
+                      ) : (
+                        <div
+                          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl font-display text-sm font-bold text-[#080A0D]"
+                          style={{ backgroundColor: camp.accentColor }}
+                        >
+                          {camp.monogram}
+                        </div>
+                      )}
                       <div>
                         <div className="flex items-center gap-2">
                           <h3 className="font-display text-base font-bold text-white">{camp.name}</h3>

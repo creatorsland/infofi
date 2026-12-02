@@ -29,6 +29,7 @@ export interface Campaign {
   minSignalScore: number;
   accentColor: string;
   monogram: string;
+  logoUrl?: string;
   tags: string[];
   deliverables: CampaignTask[];
   featured?: boolean;
