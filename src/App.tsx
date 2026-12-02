@@ -6,12 +6,16 @@ import { CampaignsView } from './components/CampaignsView';
 import { LeaderboardView } from './components/LeaderboardView';
 import { DashboardView } from './components/DashboardView';
 import { WalletsView } from './components/WalletsView';
+import { ProfileView } from './components/ProfileView';
 import { AuthModal } from './components/AuthModal';
 import { WalletModal } from './components/WalletModal';
 import { CampaignDetailModal } from './components/CampaignDetailModal';
+import { CreateCampaignModal } from './components/CreateCampaignModal';
+import { CAMPAIGNS } from './data/mockData';
 import { Campaign, NavTab, UserSession } from './types';
 
 const STORAGE_KEY = 'stratafi_session_v1';
+const CUSTOM_CAMPAIGNS_KEY = 'stratafi_custom_campaigns_v1';
 
 const DEFAULT_SESSION: UserSession = {
   isAuthenticated: false,
@@ -36,8 +40,20 @@ export function App() {
     mode: 'signin',
   });
   const [walletModalOpen, setWalletModalOpen] = useState(false);
+  const [createCampaignOpen, setCreateCampaignOpen] = useState(false);
   const [selectedCampaign, setSelectedCampaign] = useState<Campaign | null>(null);
   const [toast, setToast] = useState<string | null>(null);
+
+  const [customCampaigns, setCustomCampaigns] = useState<Campaign[]>(() => {
+    try {
+      const raw = localStorage.getItem(CUSTOM_CAMPAIGNS_KEY);
+      return raw ? JSON.parse(raw) : [];
+    } catch {
+      return [];
+    }
+  });
+
+  const allCampaigns = [...customCampaigns, ...CAMPAIGNS];
 
   const [session, setSession] = useState<UserSession>(() => {
     try {
@@ -52,6 +68,10 @@ export function App() {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(session));
   }, [session]);
 
+  useEffect(() => {
+    localStorage.setItem(CUSTOM_CAMPAIGNS_KEY, JSON.stringify(customCampaigns));
+  }, [customCampaigns]);
+
   const showToast = (msg: string) => {
     setToast(msg);
     setTimeout(() => setToast(null), 3200);
@@ -65,7 +85,7 @@ export function App() {
       googleEmail: email,
       googleName: name,
     }));
-    showToast(`Signed in with Google (${email}). Connect X anytime to join campaigns!`);
+    showToast(`Signed in with Google (${email}). Authorize X anytime to join campaigns!`);
   };
 
   const handleTwitterLogin = (handle: string, displayName: string) => {
@@ -78,7 +98,7 @@ export function App() {
       xDisplayName: displayName,
       xSignalScore: prev.xSignalScore || 78.4,
     }));
-    showToast(`Connected with X (${handle})!`);
+    showToast(`Authorized with X (${handle})! Click your profile at the bottom to view details.`);
   };
 
   const handleConnectXInside = (handle: string, displayName: string) => {
@@ -89,7 +109,7 @@ export function App() {
       xDisplayName: displayName,
       xSignalScore: prev.xSignalScore || 81.2,
     }));
-    showToast(`X account ${handle} linked! You can now join all 2027 campaigns.`);
+    showToast(`X account ${handle} authorized! Click your profile at the bottom to view everything.`);
   };
 
   const handleLogout = () => {
@@ -126,13 +146,21 @@ export function App() {
     });
   };
 
+  const handleCreateCampaign = (newCampaign: Campaign) => {
+    setCustomCampaigns((prev) => [newCampaign, ...prev]);
+    setActiveTab('campaigns');
+    showToast(`Campaign "${newCampaign.name}" is now live!`);
+  };
+
   return (
     <div className="flex min-h-screen bg-[#080A0D] bg-strata-grid text-[#F4F5F7]">
       <Sidebar
         activeTab={activeTab}
         setActiveTab={setActiveTab}
         session={session}
+        campaignCount={allCampaigns.length}
         onOpenAuth={(mode) => setAuthModal({ open: true, mode })}
+        onOpenCreateCampaign={() => setCreateCampaignOpen(true)}
         mobileOpen={mobileNavOpen}
         setMobileOpen={setMobileNavOpen}
       />
@@ -143,6 +171,8 @@ export function App() {
           session={session}
           onOpenAuth={(mode) => setAuthModal({ open: true, mode })}
           onOpenWallets={() => setWalletModalOpen(true)}
+          onOpenCreateCampaign={() => setCreateCampaignOpen(true)}
+          onOpenProfile={() => setActiveTab('profile')}
           onLogout={handleLogout}
           onOpenMobileNav={() => setMobileNavOpen(true)}
         />
@@ -152,6 +182,7 @@ export function App() {
             {activeTab === 'overview' && (
               <OverviewView
                 session={session}
+                campaigns={allCampaigns}
                 onNavigate={setActiveTab}
                 onOpenAuth={(mode) => setAuthModal({ open: true, mode })}
                 onOpenWallets={() => setWalletModalOpen(true)}
@@ -159,12 +190,18 @@ export function App() {
               />
             )}
             {activeTab === 'campaigns' && (
-              <CampaignsView session={session} onSelectCampaign={setSelectedCampaign} />
+              <CampaignsView
+                session={session}
+                campaigns={allCampaigns}
+                onSelectCampaign={setSelectedCampaign}
+                onOpenCreateCampaign={() => setCreateCampaignOpen(true)}
+              />
             )}
             {activeTab === 'leaderboard' && <LeaderboardView session={session} />}
             {activeTab === 'dashboard' && (
               <DashboardView
                 session={session}
+                campaigns={allCampaigns}
                 onOpenAuth={(mode) => setAuthModal({ open: true, mode })}
                 onOpenWallets={() => setWalletModalOpen(true)}
                 onNavigate={setActiveTab}
@@ -174,6 +211,18 @@ export function App() {
             )}
             {activeTab === 'wallets' && (
               <WalletsView session={session} onSaveWallets={handleSaveWallets} />
+            )}
+            {activeTab === 'profile' && (
+              <ProfileView
+                session={session}
+                campaigns={allCampaigns}
+                onOpenAuth={(mode) => setAuthModal({ open: true, mode })}
+                onOpenWallets={() => setWalletModalOpen(true)}
+                onOpenCreateCampaign={() => setCreateCampaignOpen(true)}
+                onSelectCampaign={setSelectedCampaign}
+                onNavigate={setActiveTab}
+                onLogout={handleLogout}
+              />
             )}
           </div>
         </main>
@@ -194,6 +243,12 @@ export function App() {
         onClose={() => setWalletModalOpen(false)}
         session={session}
         onSaveWallets={handleSaveWallets}
+      />
+
+      <CreateCampaignModal
+        isOpen={createCampaignOpen}
+        onClose={() => setCreateCampaignOpen(false)}
+        onCreateCampaign={handleCreateCampaign}
       />
 
       <CampaignDetailModal

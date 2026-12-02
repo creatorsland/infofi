@@ -1,23 +1,29 @@
 import React, { useMemo, useState } from 'react';
-import { Search, Users, Shield, Calendar, CheckCircle2, ArrowRight } from 'lucide-react';
-import { CAMPAIGNS } from '../data/mockData';
+import { Search, Users, Shield, Calendar, CheckCircle2, ArrowRight, PlusCircle } from 'lucide-react';
 import { Campaign, CampaignCategory, CampaignStatus, UserSession } from '../types';
 
 interface CampaignsViewProps {
   session: UserSession;
+  campaigns: Campaign[];
   onSelectCampaign: (campaign: Campaign) => void;
+  onOpenCreateCampaign: () => void;
 }
 
 const CATEGORIES: CampaignCategory[] = ['All', 'L1 / L2', 'AI x Crypto', 'DeFi', 'RWA', 'DePIN'];
 const STATUSES: ('All' | CampaignStatus)[] = ['All', 'Live', 'Upcoming Q1 27'];
 
-export const CampaignsView: React.FC<CampaignsViewProps> = ({ session, onSelectCampaign }) => {
+export const CampaignsView: React.FC<CampaignsViewProps> = ({
+  session,
+  campaigns,
+  onSelectCampaign,
+  onOpenCreateCampaign,
+}) => {
   const [search, setSearch] = useState('');
   const [category, setCategory] = useState<CampaignCategory>('All');
   const [statusFilter, setStatusFilter] = useState<'All' | CampaignStatus>('All');
 
   const filtered = useMemo(() => {
-    return CAMPAIGNS.filter((c) => {
+    return campaigns.filter((c) => {
       const matchesCat = category === 'All' || c.category === category;
       const matchesStatus = statusFilter === 'All' || c.status === statusFilter;
       const q = search.trim().toLowerCase();
@@ -60,6 +66,13 @@ export const CampaignsView: React.FC<CampaignsViewProps> = ({ session, onSelectC
                 {s}
               </button>
             ))}
+            <button
+              onClick={onOpenCreateCampaign}
+              className="inline-flex items-center gap-1.5 rounded-xl bg-amber-400 px-3.5 py-1.5 text-xs font-bold text-[#080A0D] hover:bg-amber-300"
+            >
+              <PlusCircle className="h-3.5 w-3.5" />
+              Create Campaign
+            </button>
           </div>
         </div>
 

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Menu, Wallet, LogIn, LogOut, ShieldCheck } from 'lucide-react';
+import { Menu, Wallet, LogIn, LogOut, ShieldCheck, PlusCircle } from 'lucide-react';
 import { XIcon } from './XIcon';
 import { NavTab, UserSession } from '../types';
 
@@ -8,6 +8,8 @@ interface TopBarProps {
   session: UserSession;
   onOpenAuth: (mode: 'signin' | 'connect-x') => void;
   onOpenWallets: () => void;
+  onOpenCreateCampaign: () => void;
+  onOpenProfile: () => void;
   onLogout: () => void;
   onOpenMobileNav: () => void;
 }
@@ -19,7 +21,7 @@ const TAB_TITLES: Record<NavTab, { title: string; subtitle: string }> = {
   },
   campaigns: {
     title: 'Campaign Directory',
-    subtitle: 'Discover & join signal-verified creator campaigns',
+    subtitle: 'Discover, create & join signal-verified creator campaigns',
   },
   leaderboard: {
     title: 'Mindshare Leaderboard',
@@ -33,6 +35,10 @@ const TAB_TITLES: Record<NavTab, { title: string; subtitle: string }> = {
     title: 'Payout Wallet Hub',
     subtitle: 'Submit EVM & Solana addresses for 2027 token distributions',
   },
+  profile: {
+    title: 'My Creator Profile',
+    subtitle: 'All connected accounts, X authorization, wallets & campaign activity',
+  },
 };
 
 export const TopBar: React.FC<TopBarProps> = ({
@@ -40,6 +46,8 @@ export const TopBar: React.FC<TopBarProps> = ({
   session,
   onOpenAuth,
   onOpenWallets,
+  onOpenCreateCampaign,
+  onOpenProfile,
   onLogout,
   onOpenMobileNav,
 }) => {
@@ -64,7 +72,16 @@ export const TopBar: React.FC<TopBarProps> = ({
         </div>
       </div>
 
-      <div className="flex items-center gap-2.5">
+      <div className="flex items-center gap-2">
+        {/* Create Campaign Quick Button */}
+        <button
+          onClick={onOpenCreateCampaign}
+          className="hidden sm:inline-flex items-center gap-1.5 rounded-xl border border-amber-400/35 bg-amber-400/10 px-3 py-2 text-xs font-semibold text-amber-300 transition hover:bg-amber-400/20"
+        >
+          <PlusCircle className="h-3.5 w-3.5" />
+          <span>Create Campaign</span>
+        </button>
+
         {/* Wallet Address Submit Pill */}
         <button
           onClick={onOpenWallets}
@@ -75,10 +92,9 @@ export const TopBar: React.FC<TopBarProps> = ({
           }`}
         >
           <Wallet className="h-3.5 w-3.5" />
-          <span className="hidden sm:inline">
+          <span className="hidden md:inline">
             {hasAnyWallet ? 'Wallets Submitted' : 'Submit Wallets'}
           </span>
-          <span className="sm:hidden">Wallets</span>
           {hasAnyWallet && <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" />}
         </button>
 
@@ -99,13 +115,17 @@ export const TopBar: React.FC<TopBarProps> = ({
                 className="flex items-center gap-1.5 rounded-xl border border-sky-400/35 bg-sky-500/15 px-3 py-2 text-xs font-semibold text-sky-300 transition hover:bg-sky-500/25"
               >
                 <XIcon className="h-3.5 w-3.5" />
-                <span className="hidden md:inline">Connect X</span>
+                <span className="hidden md:inline">Authorize X</span>
               </button>
             )}
-            <div className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] pl-3 pr-1.5 py-1">
-              <span className="max-w-[120px] truncate text-xs font-medium text-slate-200">
+            <div className="flex items-center gap-1 rounded-xl border border-white/10 bg-white/[0.04] pl-3 pr-1.5 py-1">
+              <button
+                onClick={onOpenProfile}
+                className="max-w-[120px] truncate text-xs font-medium text-slate-200 hover:text-amber-300"
+                title="View full profile"
+              >
                 {session.xConnected ? session.xHandle : session.googleEmail}
-              </span>
+              </button>
               <button
                 onClick={onLogout}
                 title="Sign out"

@@ -10,11 +10,12 @@ import {
   Circle,
 } from 'lucide-react';
 import { XIcon } from './XIcon';
-import { CAMPAIGNS, WEEKLY_SIGNAL_SERIES } from '../data/mockData';
+import { WEEKLY_SIGNAL_SERIES } from '../data/mockData';
 import { Campaign, NavTab, UserSession } from '../types';
 
 interface DashboardViewProps {
   session: UserSession;
+  campaigns: Campaign[];
   onOpenAuth: (mode: 'signin' | 'connect-x') => void;
   onOpenWallets: () => void;
   onNavigate: (tab: NavTab) => void;
@@ -24,6 +25,7 @@ interface DashboardViewProps {
 
 export const DashboardView: React.FC<DashboardViewProps> = ({
   session,
+  campaigns,
   onOpenAuth,
   onOpenWallets,
   onNavigate,
@@ -53,7 +55,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
     );
   }
 
-  const joinedCampaigns = CAMPAIGNS.filter((c) => session.joinedCampaignIds.includes(c.id));
+  const joinedCampaigns = campaigns.filter((c) => session.joinedCampaignIds.includes(c.id));
   const estPoints = session.completedTaskIds.length * 320 + joinedCampaigns.length * 150;
   const estUsd = session.xConnected ? 1240 + session.completedTaskIds.length * 320 : 0;
 

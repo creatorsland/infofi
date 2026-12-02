@@ -13,11 +13,12 @@ import {
   Zap,
 } from 'lucide-react';
 import { XIcon } from './XIcon';
-import { CAMPAIGNS, LEADERBOARD_DATA } from '../data/mockData';
+import { LEADERBOARD_DATA } from '../data/mockData';
 import { Campaign, NavTab, UserSession } from '../types';
 
 interface OverviewViewProps {
   session: UserSession;
+  campaigns: Campaign[];
   onNavigate: (tab: NavTab) => void;
   onOpenAuth: (mode: 'signin' | 'connect-x') => void;
   onOpenWallets: () => void;
@@ -26,6 +27,7 @@ interface OverviewViewProps {
 
 export const OverviewView: React.FC<OverviewViewProps> = ({
   session,
+  campaigns,
   onNavigate,
   onOpenAuth,
   onOpenWallets,
@@ -49,7 +51,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
     return () => clearInterval(timer);
   }, []);
 
-  const featured = CAMPAIGNS.filter((c) => c.featured);
+  const featured = campaigns.filter((c) => c.featured);
   const topCreators = LEADERBOARD_DATA.slice(0, 5);
 
   const step1Done = session.isAuthenticated;
@@ -307,7 +309,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
               onClick={() => onNavigate('campaigns')}
               className="text-xs font-semibold text-amber-300 hover:text-amber-200"
             >
-              View all 6 →
+              View all {campaigns.length} →
             </button>
           </div>
           <div className="space-y-3">

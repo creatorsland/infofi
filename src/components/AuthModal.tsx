@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { X, Mail, CheckCircle2, ArrowRight, Sparkles } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { X, Mail, CheckCircle2, ArrowRight, Sparkles, ShieldCheck, Loader2 } from 'lucide-react';
 import { XIcon } from './XIcon';
 
 interface AuthModalProps {
@@ -26,12 +26,14 @@ export const AuthModal: React.FC<AuthModalProps> = ({
   const [name, setName] = useState('Alex Mercer');
   const [xHandle, setXHandle] = useState('@alex_onchain');
   const [xName, setXName] = useState('Alex Onchain');
+  const [authorizing, setAuthorizing] = useState(false);
   const [error, setError] = useState('');
 
-  React.useEffect(() => {
+  useEffect(() => {
     if (isOpen) {
       setStep(mode === 'connect-x' ? 'twitter-form' : 'choose');
       setError('');
+      setAuthorizing(false);
     }
   }, [isOpen, mode]);
 
@@ -48,7 +50,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
     onClose();
   };
 
-  const handleTwitterSubmit = (e: React.FormEvent) => {
+  const handleTwitterAuthorize = (e: React.FormEvent) => {
     e.preventDefault();
     let handle = xHandle.trim();
     if (!handle) {
@@ -60,12 +62,17 @@ export const AuthModal: React.FC<AuthModalProps> = ({
       setError('Handle must be at least 2 characters.');
       return;
     }
-    if (mode === 'connect-x') {
-      onConnectXInside(handle, xName.trim() || handle.slice(1));
-    } else {
-      onTwitterLogin(handle, xName.trim() || handle.slice(1));
-    }
-    onClose();
+    setError('');
+    setAuthorizing(true);
+    setTimeout(() => {
+      setAuthorizing(false);
+      if (mode === 'connect-x') {
+        onConnectXInside(handle, xName.trim() || handle.slice(1));
+      } else {
+        onTwitterLogin(handle, xName.trim() || handle.slice(1));
+      }
+      onClose();
+    }, 450);
   };
 
   return (
@@ -80,11 +87,11 @@ export const AuthModal: React.FC<AuthModalProps> = ({
             </div>
             <div>
               <h3 className="font-display text-base font-bold text-white">
-                {mode === 'connect-x' ? 'Connect X (Twitter)' : 'Sign In to StrataFi'}
+                {mode === 'connect-x' ? 'Authorize X (Twitter)' : 'Sign In to StrataFi'}
               </h3>
               <p className="text-[11px] text-slate-400">
                 {mode === 'connect-x'
-                  ? 'Link your X account to join 2027 campaigns & earn rewards'
+                  ? 'Grant read & campaign verification access to StrataFi'
                   : 'Choose Google / Gmail or X (Twitter) to continue'}
               </p>
             </div>
@@ -114,7 +121,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                   <div>
                     <div className="text-sm font-bold text-white">Continue with Google</div>
                     <div className="text-xs text-slate-400">
-                      Sign in with Gmail — connect X inside anytime
+                      Sign in with Gmail — authorize X inside anytime
                     </div>
                   </div>
                 </div>
@@ -133,7 +140,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                     <XIcon className="h-4 w-4" />
                   </div>
                   <div>
-                    <div className="text-sm font-bold text-white">Connect with X (Twitter)</div>
+                    <div className="text-sm font-bold text-white">Authorize with X (Twitter)</div>
                     <div className="text-xs text-sky-200/80">
                       Instant creator verification & campaign access
                     </div>
@@ -144,8 +151,8 @@ export const AuthModal: React.FC<AuthModalProps> = ({
 
               <div className="mt-4 rounded-xl border border-white/[0.06] bg-white/[0.02] p-3 text-[11px] text-slate-400">
                 <span className="font-semibold text-slate-200">Note:</span> If you log in with
-                Google/Gmail first, you can link your X account from inside Creator Studio before
-                joining campaigns.
+                Google/Gmail first, you can authorize your X account from inside Creator Studio or
+                your Profile anytime.
               </div>
             </div>
           )}
@@ -204,19 +211,28 @@ export const AuthModal: React.FC<AuthModalProps> = ({
           )}
 
           {step === 'twitter-form' && (
-            <form onSubmit={handleTwitterSubmit} className="space-y-4">
-              <div className="rounded-xl border border-sky-500/25 bg-sky-500/10 p-3 text-xs text-sky-200 flex items-center gap-2">
-                <XIcon className="h-4 w-4 text-sky-400 shrink-0" />
-                <span>
-                  {mode === 'connect-x'
-                    ? 'Link your X handle to unlock campaign participation & signal tracking'
-                    : 'Authorize your X handle to sign in to StrataFi'}
-                </span>
+            <form onSubmit={handleTwitterAuthorize} className="space-y-4">
+              {/* OAuth Scope Box */}
+              <div className="rounded-xl border border-sky-500/25 bg-sky-500/[0.08] p-3.5 space-y-2">
+                <div className="flex items-center gap-2 text-xs font-bold text-sky-200">
+                  <XIcon className="h-4 w-4 text-sky-400 shrink-0" />
+                  <span>StrataFi OAuth 2.0 Authorization</span>
+                </div>
+                <ul className="space-y-1 text-[11px] text-slate-300 pl-1">
+                  <li className="flex items-center gap-1.5">
+                    <ShieldCheck className="h-3.5 w-3.5 text-emerald-400 shrink-0" />
+                    Read X profile, handle & follower signal
+                  </li>
+                  <li className="flex items-center gap-1.5">
+                    <ShieldCheck className="h-3.5 w-3.5 text-emerald-400 shrink-0" />
+                    Verify campaign posts & mindshare deliverables
+                  </li>
+                </ul>
               </div>
 
               <div>
                 <label className="mb-1.5 block text-xs font-semibold text-slate-300">
-                  X (Twitter) Handle
+                  Your X (Twitter) Handle
                 </label>
                 <input
                   type="text"
@@ -254,10 +270,20 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 )}
                 <button
                   type="submit"
-                  className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-sky-500 px-4 py-2.5 text-xs font-bold text-white hover:bg-sky-400"
+                  disabled={authorizing}
+                  className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-sky-500 px-4 py-2.5 text-xs font-bold text-white hover:bg-sky-400 disabled:opacity-60"
                 >
-                  <CheckCircle2 className="h-4 w-4" />
-                  {mode === 'connect-x' ? 'Verify & Link X Account' : 'Sign In with X'}
+                  {authorizing ? (
+                    <>
+                      <Loader2 className="h-4 w-4 animate-spin" />
+                      Authorizing X...
+                    </>
+                  ) : (
+                    <>
+                      <CheckCircle2 className="h-4 w-4" />
+                      Authorize X App
+                    </>
+                  )}
                 </button>
               </div>
             </form>
